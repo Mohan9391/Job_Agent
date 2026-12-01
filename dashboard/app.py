@@ -1,5 +1,6 @@
 """Agent 9 - real-time Flask dashboard (requirement 9)."""
 import sys
+import os
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -33,7 +34,7 @@ def train():
     return redirect(url_for("index"))
 
 def run(port=5000):
-    app.run(host="127.0.0.1", port=port, debug=False)
+   app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
 
 if __name__ == "__main__":
     run()
